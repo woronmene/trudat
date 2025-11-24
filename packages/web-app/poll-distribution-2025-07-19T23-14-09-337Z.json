@@ -1,0 +1,236 @@
+{
+  "summary": {
+    "totalVotes": 126399,
+    "totalPolls": 22,
+    "averageVotesPerPoll": "5745"
+  },
+  "polls": [
+    {
+      "rank": 1,
+      "pollId": "68360ab8807abcc833473a11",
+      "pollHash": "vdm-hash-2-1748372152082",
+      "title": "Are you currently affected by COVID?",
+      "voteCount": 13536,
+      "percentage": "10.7",
+      "status": "live",
+      "createdAt": "2025-01-07"
+    },
+    {
+      "rank": 2,
+      "pollId": "68360ab8807abcc833473a25",
+      "pollHash": "vdm-hash-6-1748372152827",
+      "title": "Who makes the best jollof rice?",
+      "voteCount": 6876,
+      "percentage": "5.4",
+      "status": "live",
+      "createdAt": "2025-01-07"
+    },
+    {
+      "rank": 3,
+      "pollId": "68360ab8807abcc833473a20",
+      "pollHash": "vdm-hash-5-1748372152693",
+      "title": "Is your pastor your covering?",
+      "voteCount": 6386,
+      "percentage": "5.1",
+      "status": "live",
+      "createdAt": "2025-01-05"
+    },
+    {
+      "rank": 4,
+      "pollId": "683580afe8936ee163debf83",
+      "pollHash": "tg14v7j0rr8",
+      "title": "Most Effective Testing Framework",
+      "voteCount": 6254,
+      "percentage": "4.9",
+      "status": "live",
+      "createdAt": "2025-01-04"
+    },
+    {
+      "rank": 5,
+      "pollId": "68360ab9807abcc833473a2f",
+      "pollHash": "vdm-hash-8-1748372153137",
+      "title": "Is Pete Hegseth up to the task at the Pentagon?",
+      "voteCount": 6246,
+      "percentage": "4.9",
+      "status": "live",
+      "createdAt": "2025-01-03"
+    },
+    {
+      "rank": 6,
+      "pollId": "683580ace8936ee163debf53",
+      "pollHash": "2vuqjek2vqz",
+      "title": "What's your favorite programming language in 2025?",
+      "voteCount": 5536,
+      "percentage": "4.4",
+      "status": "live",
+      "createdAt": "2025-01-02"
+    },
+    {
+      "rank": 7,
+      "pollId": "68360ab7807abcc833473a0c",
+      "pollHash": "vdm-hash-1-1748372151716",
+      "title": "Which comedian would you gladly sit in their lecture?",
+      "voteCount": 5536,
+      "percentage": "4.4",
+      "status": "live",
+      "createdAt": "2025-01-08"
+    },
+    {
+      "rank": 8,
+      "pollId": "6836091a0ef126b936e207d0",
+      "pollHash": "Y2l0eS10ZWNoMTc0",
+      "title": "Which city is more advanced technologically?",
+      "voteCount": 5536,
+      "percentage": "4.4",
+      "status": "live",
+      "createdAt": "2024-01-10"
+    },
+    {
+      "rank": 9,
+      "pollId": "683580b0e8936ee163debf9b",
+      "pollHash": "0oceluaf28v",
+      "title": "Most Important Soft Skill for Developers",
+      "voteCount": 5416,
+      "percentage": "4.3",
+      "status": "live",
+      "createdAt": "2025-01-07"
+    },
+    {
+      "rank": 10,
+      "pollId": "683580b0e8936ee163debf93",
+      "pollHash": "pfn4scfm78m",
+      "title": "Favorite Code Editor",
+      "voteCount": 5396,
+      "percentage": "4.3",
+      "status": "live",
+      "createdAt": "2025-01-05"
+    },
+    {
+      "rank": 11,
+      "pollId": "683580b1e8936ee163debfbb",
+      "pollHash": "fdm1wak45jr",
+      "title": "Most Important Security Practice",
+      "voteCount": 5336,
+      "percentage": "4.2",
+      "status": "live",
+      "createdAt": "2025-01-01"
+    },
+    {
+      "rank": 12,
+      "pollId": "68360ab8807abcc833473a1b",
+      "pollHash": "vdm-hash-4-1748372152530",
+      "title": "What's your EV of preference as of today?",
+      "voteCount": 5220,
+      "percentage": "4.1",
+      "status": "live",
+      "createdAt": "2025-01-09"
+    },
+    {
+      "rank": 13,
+      "pollId": "683580b1e8936ee163debfb3",
+      "pollHash": "mb6hr7kkzd",
+      "title": "Best State Management Solution",
+      "voteCount": 5220,
+      "percentage": "4.1",
+      "status": "live",
+      "createdAt": "2025-01-02"
+    },
+    {
+      "rank": 14,
+      "pollId": "68360ab8807abcc833473a16",
+      "pollHash": "vdm-hash-3-1748372152233",
+      "title": "What is your cold drink of preference?",
+      "voteCount": 5188,
+      "percentage": "4.1",
+      "status": "live",
+      "createdAt": "2025-01-07"
+    },
+    {
+      "rank": 15,
+      "pollId": "683580b1e8936ee163debfab",
+      "pollHash": "hdj9fgptfyc",
+      "title": "Most Promising Web Technology",
+      "voteCount": 5188,
+      "percentage": "4.1",
+      "status": "live",
+      "createdAt": "2025-01-07"
+    },
+    {
+      "rank": 16,
+      "pollId": "683580b0e8936ee163debfa3",
+      "pollHash": "ek9pa13elmu",
+      "title": "Best Version Control System",
+      "voteCount": 5176,
+      "percentage": "4.1",
+      "status": "live",
+      "createdAt": "2025-01-02"
+    },
+    {
+      "rank": 17,
+      "pollId": "6836091a0ef126b936e207d1",
+      "pollHash": "bGFnb3MtaWJhZGFu",
+      "title": "Choice of travel from Lagos to Ibadan",
+      "voteCount": 4936,
+      "percentage": "3.9",
+      "status": "live",
+      "createdAt": "2024-01-02"
+    },
+    {
+      "rank": 18,
+      "pollId": "68360ab9807abcc833473a34",
+      "pollHash": "vdm-hash-9-1748372153313",
+      "title": "What super power will benefit African countries best?",
+      "voteCount": 4936,
+      "percentage": "3.9",
+      "status": "live",
+      "createdAt": "2025-01-01"
+    },
+    {
+      "rank": 19,
+      "pollId": "683580b2e8936ee163debfc3",
+      "pollHash": "zynk2ol10u",
+      "title": "Best CI/CD Platform",
+      "voteCount": 4936,
+      "percentage": "3.9",
+      "status": "live",
+      "createdAt": "2025-01-07"
+    },
+    {
+      "rank": 20,
+      "pollId": "687642d7b58bfc19e310b40a",
+      "pollHash": "RnbD_S90Bc6FlqbZQHBpWsoo",
+      "title": "Who was the worst of Nigeria's Presidents",
+      "voteCount": 4732,
+      "percentage": "3.7",
+      "status": "live",
+      "createdAt": "2025-04-01"
+    },
+    {
+      "rank": 21,
+      "pollId": "68360ab9807abcc833473a2a",
+      "pollHash": "vdm-hash-7-1748372152993",
+      "title": "What Nigerian political party will you vote for in 2027?",
+      "voteCount": 4536,
+      "percentage": "3.6",
+      "status": "live",
+      "createdAt": "2025-01-02"
+    },
+    {
+      "rank": 22,
+      "pollId": "6836091a0ef126b936e207d2",
+      "pollHash": "cmljZS1kaXNoMTc0",
+      "title": "What's your best rice dish?",
+      "voteCount": 4277,
+      "percentage": "3.4",
+      "status": "live",
+      "createdAt": "2024-01-02"
+    }
+  ],
+  "statusBreakdown": [
+    {
+      "status": "live",
+      "votes": 126399,
+      "percentage": "100.0"
+    }
+  ]
+}

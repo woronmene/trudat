@@ -1,0 +1,471 @@
+[
+  {
+    "_id": "entertainment",
+    "name": "Entertainment",
+    "description": "Movies, TV shows, music, and general entertainment",
+    "createdAt": "2024-03-19T00:00:00.000Z",
+    "updatedAt": "2024-03-19T00:00:00.000Z"
+  },
+  {
+    "_id": "sports",
+    "name": "Sports",
+    "description": "All sports activities, competitions, and athletic events",
+    "createdAt": "2024-03-19T00:00:00.000Z",
+    "updatedAt": "2024-03-19T00:00:00.000Z"
+  },
+  {
+    "_id": "gaming",
+    "name": "Gaming",
+    "description": "Video games, esports, and gaming culture",
+    "createdAt": "2024-03-19T00:00:00.000Z",
+    "updatedAt": "2024-03-19T00:00:00.000Z"
+  },
+  {
+    "_id": "music",
+    "name": "Music",
+    "description": "Music genres, artists, concerts, and musical events",
+    "createdAt": "2024-03-19T00:00:00.000Z",
+    "updatedAt": "2024-03-19T00:00:00.000Z"
+  },
+  {
+    "_id": "technology",
+    "name": "Technology",
+    "description": "Tech innovations, gadgets, and digital advancements",
+    "createdAt": "2024-03-19T00:00:00.000Z",
+    "updatedAt": "2024-03-19T00:00:00.000Z"
+  },
+  {
+    "_id": "ai-ml",
+    "name": "AI & Machine Learning",
+    "description": "Artificial intelligence, machine learning, and automation",
+    "createdAt": "2024-03-19T00:00:00.000Z",
+    "updatedAt": "2024-03-19T00:00:00.000Z"
+  },
+  {
+    "_id": "cybersecurity",
+    "name": "Cybersecurity",
+    "description": "Digital security, privacy, and online protection",
+    "createdAt": "2024-03-19T00:00:00.000Z",
+    "updatedAt": "2024-03-19T00:00:00.000Z"
+  },
+  {
+    "_id": "blockchain",
+    "name": "Blockchain",
+    "description": "Cryptocurrency, NFTs, and blockchain technology",
+    "createdAt": "2024-03-19T00:00:00.000Z",
+    "updatedAt": "2024-03-19T00:00:00.000Z"
+  },
+  {
+    "_id": "business",
+    "name": "Business",
+    "description": "Business operations, entrepreneurship, and corporate affairs",
+    "createdAt": "2024-03-19T00:00:00.000Z",
+    "updatedAt": "2024-03-19T00:00:00.000Z"
+  },
+  {
+    "_id": "finance",
+    "name": "Finance",
+    "description": "Financial markets, investments, and economic trends",
+    "createdAt": "2024-03-19T00:00:00.000Z",
+    "updatedAt": "2024-03-19T00:00:00.000Z"
+  },
+  {
+    "_id": "startups",
+    "name": "Startups",
+    "description": "Startup culture, innovation, and entrepreneurship",
+    "createdAt": "2024-03-19T00:00:00.000Z",
+    "updatedAt": "2024-03-19T00:00:00.000Z"
+  },
+  {
+    "_id": "cryptocurrency",
+    "name": "Cryptocurrency",
+    "description": "Digital currencies, trading, and blockchain finance",
+    "createdAt": "2024-03-19T00:00:00.000Z",
+    "updatedAt": "2024-03-19T00:00:00.000Z"
+  },
+  {
+    "_id": "elon-musk",
+    "name": "Elon Musk",
+    "description": "News and discussions about Elon Musk and his ventures",
+    "createdAt": "2024-03-19T00:00:00.000Z",
+    "updatedAt": "2024-03-19T00:00:00.000Z"
+  },
+  {
+    "_id": "health",
+    "name": "Health",
+    "description": "Physical health, medical care, and wellness",
+    "createdAt": "2024-03-19T00:00:00.000Z",
+    "updatedAt": "2024-03-19T00:00:00.000Z"
+  },
+  {
+    "_id": "mental-health",
+    "name": "Mental Health",
+    "description": "Psychological well-being and mental health awareness",
+    "createdAt": "2024-03-19T00:00:00.000Z",
+    "updatedAt": "2024-03-19T00:00:00.000Z"
+  },
+  {
+    "_id": "fitness",
+    "name": "Fitness",
+    "description": "Exercise, physical fitness, and sports activities",
+    "createdAt": "2024-03-19T00:00:00.000Z",
+    "updatedAt": "2024-03-19T00:00:00.000Z"
+  },
+  {
+    "_id": "nutrition",
+    "name": "Nutrition",
+    "description": "Diet, nutrition, and healthy eating habits",
+    "createdAt": "2024-03-19T00:00:00.000Z",
+    "updatedAt": "2024-03-19T00:00:00.000Z"
+  },
+  {
+    "_id": "culture",
+    "name": "Culture",
+    "description": "Cultural topics, traditions, and heritage",
+    "createdAt": "2024-03-19T00:00:00.000Z",
+    "updatedAt": "2024-03-19T00:00:00.000Z"
+  },
+  {
+    "_id": "politics",
+    "name": "Politics",
+    "description": "Political discussions, elections, and governance",
+    "createdAt": "2024-03-19T00:00:00.000Z",
+    "updatedAt": "2024-03-19T00:00:00.000Z"
+  },
+  {
+    "_id": "education",
+    "name": "Education",
+    "description": "Learning, academic institutions, and educational trends",
+    "createdAt": "2024-03-19T00:00:00.000Z",
+    "updatedAt": "2024-03-19T00:00:00.000Z"
+  },
+  {
+    "_id": "social-issues",
+    "name": "Social Issues",
+    "description": "Current social challenges and community matters",
+    "createdAt": "2024-03-19T00:00:00.000Z",
+    "updatedAt": "2024-03-19T00:00:00.000Z"
+  },
+  {
+    "_id": "religion",
+    "name": "Religion",
+    "description": "Faith, spirituality, and religious discussions",
+    "createdAt": "2024-03-19T00:00:00.000Z",
+    "updatedAt": "2024-03-19T00:00:00.000Z"
+  },
+  {
+    "_id": "marriage",
+    "name": "Marriage",
+    "description": "Marriage, relationships, and family life",
+    "createdAt": "2024-03-19T00:00:00.000Z",
+    "updatedAt": "2024-03-19T00:00:00.000Z"
+  },
+  {
+    "_id": "sex",
+    "name": "Sex",
+    "description": "Sexual health, education, and relationships",
+    "createdAt": "2024-03-19T00:00:00.000Z",
+    "updatedAt": "2024-03-19T00:00:00.000Z"
+  },
+  {
+    "_id": "food-drinks",
+    "name": "Food & Drinks",
+    "description": "Culinary preferences, beverages, and dining experiences",
+    "createdAt": "2024-03-19T00:00:00.000Z",
+    "updatedAt": "2024-03-19T00:00:00.000Z"
+  },
+  {
+    "_id": "travel",
+    "name": "Travel",
+    "description": "Travel experiences, destinations, and tourism",
+    "createdAt": "2024-03-19T00:00:00.000Z",
+    "updatedAt": "2024-03-19T00:00:00.000Z"
+  },
+  {
+    "_id": "fashion",
+    "name": "Fashion",
+    "description": "Fashion trends, style, and clothing",
+    "createdAt": "2024-03-19T00:00:00.000Z",
+    "updatedAt": "2024-03-19T00:00:00.000Z"
+  },
+  {
+    "_id": "lifestyle",
+    "name": "Lifestyle",
+    "description": "Personal lifestyle choices and habits",
+    "createdAt": "2024-03-19T00:00:00.000Z",
+    "updatedAt": "2024-03-19T00:00:00.000Z"
+  },
+  {
+    "_id": "nigeria",
+    "name": "Nigeria",
+    "description": "Topics specific to Nigeria and its affairs",
+    "createdAt": "2024-03-19T00:00:00.000Z",
+    "updatedAt": "2024-03-19T00:00:00.000Z"
+  },
+  {
+    "_id": "africa",
+    "name": "Africa",
+    "description": "Topics specific to the African continent",
+    "createdAt": "2024-03-19T00:00:00.000Z",
+    "updatedAt": "2024-03-19T00:00:00.000Z"
+  },
+  {
+    "_id": "burkina-faso",
+    "name": "Burkina Faso",
+    "description": "Topics specific to Burkina Faso and its affairs",
+    "createdAt": "2024-03-19T00:00:00.000Z",
+    "updatedAt": "2024-03-19T00:00:00.000Z"
+  },
+  {
+    "_id": "france",
+    "name": "France",
+    "description": "Topics specific to France and its affairs",
+    "createdAt": "2024-03-19T00:00:00.000Z",
+    "updatedAt": "2024-03-19T00:00:00.000Z"
+  },
+  {
+    "_id": "usa",
+    "name": "USA",
+    "description": "Topics specific to the United States of America",
+    "createdAt": "2024-03-19T00:00:00.000Z",
+    "updatedAt": "2024-03-19T00:00:00.000Z"
+  },
+  {
+    "_id": "ukraine",
+    "name": "Ukraine",
+    "description": "Topics specific to Ukraine and its affairs",
+    "createdAt": "2024-03-19T00:00:00.000Z",
+    "updatedAt": "2024-03-19T00:00:00.000Z"
+  },
+  {
+    "_id": "russia",
+    "name": "Russia",
+    "description": "Topics specific to Russia and its affairs",
+    "createdAt": "2024-03-19T00:00:00.000Z",
+    "updatedAt": "2024-03-19T00:00:00.000Z"
+  },
+  {
+    "_id": "international",
+    "name": "International",
+    "description": "Global affairs and international relations",
+    "createdAt": "2024-03-19T00:00:00.000Z",
+    "updatedAt": "2024-03-19T00:00:00.000Z"
+  },
+  {
+    "_id": "local-news",
+    "name": "Local News",
+    "description": "Local events and community news",
+    "createdAt": "2024-03-19T00:00:00.000Z",
+    "updatedAt": "2024-03-19T00:00:00.000Z"
+  },
+  {
+    "_id": "science",
+    "name": "Science",
+    "description": "Scientific discoveries and research",
+    "createdAt": "2024-03-19T00:00:00.000Z",
+    "updatedAt": "2024-03-19T00:00:00.000Z"
+  },
+  {
+    "_id": "environment",
+    "name": "Environment",
+    "description": "Environmental issues and sustainability",
+    "createdAt": "2024-03-19T00:00:00.000Z",
+    "updatedAt": "2024-03-19T00:00:00.000Z"
+  },
+  {
+    "_id": "climate",
+    "name": "Climate",
+    "description": "Climate change and weather patterns",
+    "createdAt": "2024-03-19T00:00:00.000Z",
+    "updatedAt": "2024-03-19T00:00:00.000Z"
+  },
+  {
+    "_id": "space",
+    "name": "Space",
+    "description": "Space exploration and astronomy",
+    "createdAt": "2024-03-19T00:00:00.000Z",
+    "updatedAt": "2024-03-19T00:00:00.000Z"
+  },
+  {
+    "_id": "energy",
+    "name": "Energy",
+    "description": "Energy production, consumption, and sustainability",
+    "createdAt": "2024-03-19T00:00:00.000Z",
+    "updatedAt": "2024-03-19T00:00:00.000Z"
+  },
+  {
+    "_id": "donald-trump",
+    "name": "Donald Trump",
+    "description": "News and discussions about Donald Trump",
+    "createdAt": "2024-03-19T00:00:00.000Z",
+    "updatedAt": "2024-03-19T00:00:00.000Z"
+  },
+  {
+    "_id": "emmanuel-macron",
+    "name": "Emmanuel Macron",
+    "description": "News and discussions about Emmanuel Macron",
+    "createdAt": "2024-03-19T00:00:00.000Z",
+    "updatedAt": "2024-03-19T00:00:00.000Z"
+  },
+  {
+    "_id": "volodymyr-zelensky",
+    "name": "Volodymyr Zelensky",
+    "description": "News and discussions about Volodymyr Zelensky",
+    "createdAt": "2024-03-19T00:00:00.000Z",
+    "updatedAt": "2024-03-19T00:00:00.000Z"
+  },
+  {
+    "_id": "gaza",
+    "name": "Gaza",
+    "description": "Topics related to Gaza and the Palestinian territories",
+    "createdAt": "2024-03-19T00:00:00.000Z",
+    "updatedAt": "2024-03-19T00:00:00.000Z"
+  },
+  {
+    "_id": "israel",
+    "name": "Israel",
+    "description": "Topics specific to Israel and its affairs",
+    "createdAt": "2024-03-19T00:00:00.000Z",
+    "updatedAt": "2024-03-19T00:00:00.000Z"
+  },
+  {
+    "_id": "hamas",
+    "name": "Hamas",
+    "description": "News and discussions about Hamas",
+    "createdAt": "2024-03-19T00:00:00.000Z",
+    "updatedAt": "2024-03-19T00:00:00.000Z"
+  },
+  {
+    "_id": "iran",
+    "name": "Iran",
+    "description": "Topics specific to Iran and its affairs",
+    "createdAt": "2024-03-19T00:00:00.000Z",
+    "updatedAt": "2024-03-19T00:00:00.000Z"
+  },
+  {
+    "_id": "putin",
+    "name": "Putin",
+    "description": "News and discussions about Vladimir Putin",
+    "createdAt": "2024-03-19T00:00:00.000Z",
+    "updatedAt": "2024-03-19T00:00:00.000Z"
+  },
+  {
+    "_id": "global-warming",
+    "name": "Global Warming",
+    "description": "Climate change, global warming, and environmental impact",
+    "createdAt": "2024-03-19T00:00:00.000Z",
+    "updatedAt": "2024-03-19T00:00:00.000Z"
+  },
+  {
+    "_id": "air-travel",
+    "name": "Air Travel",
+    "description": "Aviation, airlines, airports, and air travel experiences",
+    "createdAt": "2024-03-19T00:00:00.000Z",
+    "updatedAt": "2024-03-19T00:00:00.000Z"
+  },
+  {
+    "_id": "basketball",
+    "name": "Basketball",
+    "description": "Basketball leagues, teams, players, and events",
+    "createdAt": "2024-03-19T00:00:00.000Z",
+    "updatedAt": "2024-03-19T00:00:00.000Z"
+  },
+  {
+    "_id": "football",
+    "name": "Football",
+    "description": "Association football (soccer) leagues, teams, and events",
+    "createdAt": "2024-03-19T00:00:00.000Z",
+    "updatedAt": "2024-03-19T00:00:00.000Z"
+  },
+  {
+    "_id": "rugby",
+    "name": "Rugby",
+    "description": "Rugby union, rugby league, and rugby events",
+    "createdAt": "2024-03-19T00:00:00.000Z",
+    "updatedAt": "2024-03-19T00:00:00.000Z"
+  },
+  {
+    "_id": "american-football",
+    "name": "American Football",
+    "description": "NFL, college football, and American football events",
+    "createdAt": "2024-03-19T00:00:00.000Z",
+    "updatedAt": "2024-03-19T00:00:00.000Z"
+  },
+  {
+    "_id": "epl",
+    "name": "EPL",
+    "description": "English Premier League and English football",
+    "createdAt": "2024-03-19T00:00:00.000Z",
+    "updatedAt": "2024-03-19T00:00:00.000Z"
+  },
+  {
+    "_id": "la-liga",
+    "name": "La Liga",
+    "description": "Spanish La Liga and Spanish football",
+    "createdAt": "2024-03-19T00:00:00.000Z",
+    "updatedAt": "2024-03-19T00:00:00.000Z"
+  },
+  {
+    "_id": "soccer",
+    "name": "Soccer",
+    "description": "Association football, soccer leagues, and soccer events",
+    "createdAt": "2024-03-19T00:00:00.000Z",
+    "updatedAt": "2024-03-19T00:00:00.000Z"
+  },
+  {
+    "_id": "olympics",
+    "name": "Olympics",
+    "description": "Olympic Games, Olympic sports, and Olympic events",
+    "createdAt": "2024-03-19T00:00:00.000Z",
+    "updatedAt": "2024-03-19T00:00:00.000Z"
+  },
+  {
+    "_id": "world-cup",
+    "name": "World Cup",
+    "description": "FIFA World Cup and international football tournaments",
+    "createdAt": "2024-03-19T00:00:00.000Z",
+    "updatedAt": "2024-03-19T00:00:00.000Z"
+  },
+  {
+    "_id": "esports",
+    "name": "eSports",
+    "description": "Electronic sports, competitive gaming, and esports tournaments",
+    "createdAt": "2024-03-19T00:00:00.000Z",
+    "updatedAt": "2024-03-19T00:00:00.000Z"
+  },
+  {
+    "_id": "ballooning",
+    "name": "Ballooning",
+    "description": "Hot air ballooning, balloon festivals, and balloon sports",
+    "createdAt": "2024-03-19T00:00:00.000Z",
+    "updatedAt": "2024-03-19T00:00:00.000Z"
+  },
+  {
+    "_id": "red-bull",
+    "name": "Red Bull",
+    "description": "Red Bull events, sports, and Red Bull brand activities",
+    "createdAt": "2024-03-19T00:00:00.000Z",
+    "updatedAt": "2024-03-19T00:00:00.000Z"
+  },
+  {
+    "_id": "pamplona",
+    "name": "Pamplona",
+    "description": "Pamplona events, Running of the Bulls, and Spanish festivals",
+    "createdAt": "2024-03-19T00:00:00.000Z",
+    "updatedAt": "2024-03-19T00:00:00.000Z"
+  },
+  {
+    "_id": "white-water",
+    "name": "White Water",
+    "description": "White water rafting, kayaking, and water sports",
+    "createdAt": "2024-03-19T00:00:00.000Z",
+    "updatedAt": "2024-03-19T00:00:00.000Z"
+  },
+  {
+    "_id": "mars",
+    "name": "Mars",
+    "description": "Mars exploration, Mars missions, and Mars colonization",
+    "createdAt": "2024-03-19T00:00:00.000Z",
+    "updatedAt": "2024-03-19T00:00:00.000Z"
+  }
+] 

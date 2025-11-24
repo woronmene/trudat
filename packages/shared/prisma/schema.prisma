@@ -1,0 +1,1348 @@
+datasource db {
+  provider = "mongodb"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+  engineType = "binary"
+  binaryTargets = ["native"]
+}
+
+enum UserLevel {
+  bronze
+  silver
+  gold
+  platinum
+}
+
+enum PollVisibility {
+  public
+  private
+  unlisted
+}
+
+enum AdminRole {
+  OwnerAdmin
+  SuperAdmin
+  ContentAdmin
+  LegalAdmin
+  FinanceAdmin
+  SystemAdmin
+  AnalyticsAdmin
+  SubscriptionAdmin
+}
+
+type AdminActionDetails {
+  createdAdminEmail String
+  createdAdminName  String
+  createdAdminRole  String
+}
+
+type CategoryCategories {
+  id          String @map("_id")
+  createdAt   String
+  description String
+  name        String
+  updatedAt   String
+}
+
+type QualityScoreMetrics {
+  comments Int
+  votes    Int
+}
+
+type TestimonialAiAnalysis {
+  sentiment   String
+  suggestions String[]
+  topics      String[]
+}
+
+model User {
+  id                String    @id @default(auto()) @map("_id") @db.ObjectId
+  createdAt         DateTime  @db.Date
+  email             String    @unique
+  hashedPassword    String
+  image             String?
+  isActive          Boolean   @default(true)
+  isVerified        Boolean   @default(false)
+  lastLoginAt       DateTime? @db.Date
+  updatedAt         DateTime  @db.Date
+  username          String    @unique
+  userLevel         UserLevel @default(bronze)
+  threeXThreeStarPlay Boolean @default(false)
+  firstName         String?
+  lastName          String?
+  phoneNumber       String?
+  emailVerified     DateTime? @db.Date
+  phoneVerified     DateTime? @db.Date
+  canVote           Boolean   @default(true)
+  ethnicity         String?   // From web-app schema
+  gender            String?
+  preferredLanguage String?   @default("English") // User's preferred language for notifications
+  dateOfBirth       DateTime? @db.Date
+  age               Int?      // Pre-calculated age for faster queries (from web-app schema)
+  preferredTheme    String?   @default("dark") // Theme preference: 'dark', 'light', 'rainbow'
+  preferredCategories String[] // Array of category IDs stored directly in user document
+  userPreferredCategories UserPreferredCategory[]
+  polls             Poll[]
+  comments          Comment[]
+  votes             Vote[]
+  bookmarks         Bookmark[]
+  reportsMade       ContentReport[] @relation("ReportedBy")
+  reportsAgainst    ContentReport[] @relation("ReportedUser")
+  apiCalls          ApiCall[]
+  heatMapUsage      HeatMapUsage[]
+  notificationPrefs NotificationPreferences?
+  userRoles         UserRole[]
+  notifications     Notification[] @relation("UserNotifications")
+  commentLikes      CommentLike[]
+  actionBars        ActionBar[]
+  timeBars          TimeBar[]
+  timeSliders       TimeSlider[]  // From web-app schema
+  analytics         Analytics[]
+  subscriptionElements SubscriptionElement[]
+  forumPosts        ForumPost[]
+  forumReplies      ForumReply[]
+  forumParticipants ForumParticipant[]
+  forumPostLikes    ForumPostLike[]
+  forumPostShares   ForumPostShare[]
+  forumReplyLikes   ForumReplyLike[]
+  forumBookmarks    ForumBookmark[]
+  accounts          Account[]
+  sessions          Session[]
+  threads           Thread[]
+  emoticons         Emoticon[]
+  likes             Like[]
+  replies           Reply[]
+  pollNotifications PollNotification[] @relation("PollToPollNotification")
+  adminAlerts       AdminAlert[]
+  
+  // Marketplace relationships
+  sellerListings    PollListing[] @relation("SellerListings")
+  userBids          PollBid[] @relation("UserBids")
+  buyerTransactions MarketplaceTransaction[] @relation("BuyerTransactions")
+  sellerTransactions MarketplaceTransaction[] @relation("SellerTransactions")
+  userPaymentDetails SellerPaymentDetail[] @relation("UserPaymentDetails")
+  sellerPayouts     SellerPayout[] @relation("SellerPayouts")
+  userTransferRequests PollTransferRequest[] @relation("UserTransferRequests")
+  userTransferRequestsReceived PollTransferRequest[] @relation("UserTransferRequestsReceived")
+  
+  // Banner ad relationships
+  userAds            BannerAd[] @relation("UserAds")
+  adminCreatedAds    BannerAd[] @relation("AdminCreatedAds")
+  
+  // Testimonials
+  testimonials       Testimonial[]
+  
+  // Poll reactions
+  pollReactions      PollReaction[]
+  
+  // User activity tracking
+  userActivities     UserActivity[]
+  
+  // Subscription relationship
+  subscriptions      UserSubscription[]
+
+  @@index([userLevel])
+  @@index([createdAt])
+}
+
+model Account {
+  id                String  @id @default(auto()) @map("_id") @db.ObjectId
+  userId            String  @db.ObjectId
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String?
+  access_token      String?
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String?
+  session_state     String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+}
+
+model Session {
+  id           String   @id @default(auto()) @map("_id") @db.ObjectId
+  sessionToken String   @unique
+  userId       String   @db.ObjectId
+  expires      DateTime @db.Date
+  platform     String   @default("web") // "web" or "mobile"
+  deviceId     String?  // Unique device identifier
+  userAgent    String?  // User agent string
+  ipAddress    String?  // IP address
+  lastActive   DateTime @default(now()) @db.Date
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, platform])
+  @@index([userId, deviceId])
+  @@index([expires])
+}
+
+model VerificationToken {
+  identifier String
+  token      String   @unique
+  expires    DateTime
+  id         String   @id @default(cuid()) @map("_id")
+
+  @@unique([identifier, token])
+}
+
+model Poll {
+  id                 String         @id @default(auto()) @map("_id") @db.ObjectId
+  allowComments      Boolean
+  allowMultipleVotes Boolean
+  createdAt          DateTime       @db.Date
+  description        String
+  endDate            DateTime?      @db.Date
+  isAnonymous        Boolean        @default(false)
+  qualityScore       Float?
+  secureHash         String         @unique
+  status             String
+  title              String
+  updatedAt          DateTime       @db.Date
+  visibility         PollVisibility @default(public)
+  userId             String         @db.ObjectId
+  imageUrl           String?        // URL to poll image
+  youtubeUrl         String?        // URL to YouTube video
+  user               User           @relation(fields: [userId], references: [id])
+  options            Option[]
+  comments           Comment[]
+  votes              Vote[]
+  threads            Thread[]
+  emoticons          Emoticon[]
+  likes              Like[]
+  reactions          PollReaction[]
+  userActivities     UserActivity[]
+  forumPosts         ForumPost[]
+  commentCount       Int            @default(0)
+  voteCount          Int            @default(0)
+  uniqueVoterCount   Int            @default(0)
+  pollNotifications  PollNotification[]
+  bookmarks          Bookmark[]
+  categories         PollCategory[]
+  locationFilterType String?
+  locationFilterLocations String[]
+  markers            Json?
+  defaultFilter String?
+  availableFilters String[]
+  
+  // Marketplace relationships (removed listings relation - using secureHash lookup instead)
+  transferRequests  PollTransferRequest[]
+
+  @@index([userId])
+  @@index([status])
+  @@index([visibility])
+  @@index([createdAt])
+  @@index([voteCount])
+  @@index([commentCount])
+  @@index([qualityScore])
+}
+
+model AdminUser {
+  id             String    @id @default(auto()) @map("_id") @db.ObjectId
+  email          String    @unique
+  hashedPassword String
+  firstName      String?
+  lastName       String?
+  phoneNumber    String?   // International format (e.g., +1234567890)
+  country        String?   // Country of residence
+  displayName    String?
+  role           AdminRole @default(OwnerAdmin)
+  isActive       Boolean   @default(true)
+  lastLoginAt    DateTime? @db.Date
+  loginAttempts  Int       @default(0)
+  createdAt      DateTime  @default(now()) @db.Date
+  updatedAt      DateTime  @updatedAt @db.Date
+
+  @@index([role])
+  @@index([createdAt])
+}
+
+model AdminLoginAttempt {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  email     String
+  ipAddress String?
+  userAgent String?
+  success   Boolean
+  reason    String?
+  createdAt DateTime @default(now()) @db.Date
+
+  @@index([email])
+  @@index([createdAt])
+}
+
+model AdminSetting {
+  id          String   @id @default(auto()) @map("_id") @db.ObjectId
+  key         String   @unique
+  value       String
+  description String?
+  createdAt   DateTime @default(now()) @db.Date
+  updatedAt   DateTime @updatedAt @db.Date
+}
+
+model Comment {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  content   String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  status    String   @default("active") // active, deleted, hidden
+  metadata  Json?    // For future extensibility
+
+  // Relationships
+  user      User     @relation(fields: [userId], references: [id])
+  userId    String   @db.ObjectId
+  poll      Poll     @relation(fields: [pollNumber], references: [secureHash])
+  pollNumber String
+
+  // Self-referential relationship for replies
+  parent    Comment?  @relation("CommentReplies", fields: [parentId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  parentId  String?   @db.ObjectId
+  replies   Comment[] @relation("CommentReplies")
+  likes     CommentLike[]
+
+  // Indexes
+  @@index([userId])
+  @@index([pollNumber])
+  @@index([parentId])
+  @@index([createdAt])
+  @@index([status])
+}
+
+model Thread {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  content   String
+  createdAt DateTime @db.Date
+  updatedAt DateTime @db.Date
+  userId    String   @db.ObjectId
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  pollNumber String
+  poll      Poll     @relation(fields: [pollNumber], references: [secureHash], onDelete: Cascade)
+  replies   Reply[]
+
+  @@index([userId])
+  @@index([pollNumber])
+}
+
+model Emoticon {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  type      String
+  createdAt DateTime @db.Date
+  updatedAt DateTime @db.Date
+  userId    String   @db.ObjectId
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  pollNumber String
+  poll      Poll     @relation(fields: [pollNumber], references: [secureHash], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([pollNumber])
+}
+
+model Like {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  createdAt DateTime @db.Date
+  updatedAt DateTime @db.Date
+  userId    String   @db.ObjectId
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  pollNumber String
+  poll      Poll     @relation(fields: [pollNumber], references: [secureHash], onDelete: Cascade)
+
+  @@unique([pollNumber, userId])
+  @@index([userId])
+  @@index([pollNumber])
+}
+
+model Reply {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  content   String
+  createdAt DateTime @db.Date
+  updatedAt DateTime @db.Date
+  userId    String   @db.ObjectId
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  threadId  String   @db.ObjectId
+  thread    Thread   @relation(fields: [threadId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([threadId])
+}
+
+model Category {
+  id          String   @id @default(cuid()) @map("_id")
+  name        String   @unique
+  description String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  polls       PollCategory[]
+}
+
+model PollCategory {
+  id         String @id @default(auto()) @map("_id") @db.ObjectId
+  pollId     String @db.ObjectId
+  categoryId String @db.ObjectId
+  poll       Poll   @relation(fields: [pollId], references: [id], onDelete: Cascade)
+  category   Category @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+
+  @@unique([pollId, categoryId])
+  @@index([pollId])
+  @@index([categoryId])
+}
+
+model ActionBar {
+  id          String   @id @default(auto()) @map("_id") @db.ObjectId
+  userId      String   @db.ObjectId
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  elements    Element[]
+  createdAt   DateTime @db.Date
+  updatedAt   DateTime @db.Date
+
+  @@index([userId])
+}
+
+model Element {
+  id          String   @id @default(auto()) @map("_id") @db.ObjectId
+  type        String   // e.g., 'button', 'link', 'dropdown'
+  label       String
+  icon        String?
+  action      String?
+  order       Int
+  actionBarId String   @db.ObjectId
+  actionBar   ActionBar @relation(fields: [actionBarId], references: [id], onDelete: Cascade)
+  createdAt   DateTime @db.Date
+  updatedAt   DateTime @db.Date
+
+  @@index([actionBarId])
+}
+
+model TimeBar {
+  id          String   @id @default(auto()) @map("_id") @db.ObjectId
+  userId      String   @db.ObjectId
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  startTime   DateTime @db.Date
+  endTime     DateTime @db.Date
+  createdAt   DateTime @db.Date
+  updatedAt   DateTime @db.Date
+
+  @@index([userId])
+}
+
+model TimeSlider {
+  id          String   @id @default(auto()) @map("_id") @db.ObjectId
+  userId      String   @db.ObjectId
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  startTime   DateTime @db.Date
+  endTime     DateTime @db.Date
+  createdAt   DateTime @db.Date
+  updatedAt   DateTime @db.Date
+
+  @@index([userId])
+}
+
+model Analytics {
+  id          String   @id @default(auto()) @map("_id") @db.ObjectId
+  userId      String   @db.ObjectId
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  type        String   // e.g., 'poll_activity', 'user_engagement', 'content_performance'
+  data        Json
+  createdAt   DateTime @db.Date
+  updatedAt   DateTime @db.Date
+
+  @@index([userId])
+  @@index([type])
+}
+
+model UserSubscription {
+  id              String    @id @default(auto()) @map("_id") @db.ObjectId
+  userId          String    @db.ObjectId
+  user            User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tierName        String    // bronze, silver, gold, platinum
+  isActive        Boolean   @default(true)
+  startDate       DateTime  @db.Date
+  endDate         DateTime? @db.Date // null for non-expiring subscriptions
+  autoRenew       Boolean   @default(false)
+  amount          Float     @default(0)
+  currency        String    @default("USD")
+  isAdminGranted  Boolean   @default(false) // true if granted by admin
+  grantedBy       String?   @db.ObjectId // admin user ID who granted this subscription
+  grantedAt       DateTime? @db.Date
+  notes           String?   // admin notes for why this was granted
+  createdAt       DateTime  @default(now()) @db.Date
+  updatedAt       DateTime  @updatedAt @db.Date
+
+  @@index([userId])
+  @@index([tierName])
+  @@index([isActive])
+  @@index([endDate])
+  @@index([isAdminGranted])
+}
+
+model SubscriptionElement {
+  id          String   @id @default(auto()) @map("_id") @db.ObjectId
+  userId      String   @db.ObjectId
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  type        String   // e.g., 'feature', 'limit', 'access'
+  name        String
+  value       String
+  createdAt   DateTime @db.Date
+  updatedAt   DateTime @db.Date
+
+  @@index([userId])
+  @@index([type])
+}
+
+model ContentReport {
+  id          String   @id @default(auto()) @map("_id") @db.ObjectId
+  reporterId  String   @db.ObjectId
+  reporter    User     @relation("ReportedBy", fields: [reporterId], references: [id], onDelete: Cascade)
+  reportedId  String   @db.ObjectId
+  reported    User     @relation("ReportedUser", fields: [reportedId], references: [id], onDelete: Cascade)
+  type        String   // e.g., 'spam', 'inappropriate', 'harassment'
+  content     String
+  status      String   @default("pending") // pending, reviewed, dismissed, actioned
+  createdAt   DateTime @db.Date
+  updatedAt   DateTime @db.Date
+
+  @@index([reporterId])
+  @@index([reportedId])
+  @@index([status])
+}
+
+model AdminFunction {
+  id          String   @id @default(auto()) @map("_id") @db.ObjectId
+  name        String   @unique
+  description String?
+  permissions String[]
+  createdAt   DateTime @db.Date
+  updatedAt   DateTime @db.Date
+}
+
+model Forum {
+  id          String   @id @default(auto()) @map("_id") @db.ObjectId
+  title       String
+  description String?
+  isActive    Boolean  @default(true)
+  isPrivate   Boolean  @default(false)
+  createdAt   DateTime @db.Date
+  updatedAt   DateTime @db.Date
+  posts       ForumPost[]
+  participants ForumParticipant[]
+  invitations ForumInvitation[]
+  forumBookmarks ForumBookmark[]
+  bookmarks      Bookmark[]
+
+  @@index([isActive])
+  @@index([isPrivate])
+}
+
+// Stores user bookmarks for discussion forums
+model ForumBookmark {
+  id       String @id @default(auto()) @map("_id") @db.ObjectId
+  forumId  String @db.ObjectId
+  userId   String @db.ObjectId
+
+  user   User   @relation(fields: [userId], references: [id])
+  forum  Forum  @relation(fields: [forumId], references: [id])
+
+  @@unique([forumId, userId])
+  @@index([userId])
+  @@index([forumId])
+}
+
+model ForumPost {
+  id          String   @id @default(auto()) @map("_id") @db.ObjectId
+  title       String
+  content     String
+  createdAt   DateTime @db.Date
+  updatedAt   DateTime @db.Date
+  userId      String   @db.ObjectId
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  forumId     String   @db.ObjectId
+  forum       Forum    @relation(fields: [forumId], references: [id], onDelete: Cascade)
+  pollNumber  String?
+  poll        Poll?    @relation(fields: [pollNumber], references: [secureHash], onDelete: SetNull)
+  likes       ForumPostLike[]
+  shares      ForumPostShare[]
+  replies     ForumReply[]
+
+  @@index([userId])
+  @@index([forumId])
+  @@index([pollNumber])
+}
+
+model ForumReply {
+  id          String   @id @default(auto()) @map("_id") @db.ObjectId
+  content     String
+  postId      String   @db.ObjectId
+  post        ForumPost @relation(fields: [postId], references: [id], onDelete: Cascade)
+  authorId    String   @db.ObjectId
+  author      User     @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  parentId    String?  @db.ObjectId
+  parent      ForumReply? @relation("ReplyToReply", fields: [parentId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  replies     ForumReply[] @relation("ReplyToReply")
+  likes       ForumReplyLike[]
+  createdAt   DateTime @db.Date
+  updatedAt   DateTime @db.Date
+
+  @@index([postId])
+  @@index([authorId])
+  @@index([parentId])
+}
+
+model ForumParticipant {
+  id          String   @id @default(auto()) @map("_id") @db.ObjectId
+  forumId     String   @db.ObjectId
+  forum       Forum    @relation(fields: [forumId], references: [id], onDelete: Cascade)
+  userId      String   @db.ObjectId
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  role        String   // e.g., 'admin', 'moderator', 'member'
+  joinedAt    DateTime @db.Date
+  updatedAt   DateTime @db.Date
+
+  @@unique([forumId, userId])
+  @@index([forumId])
+  @@index([userId])
+}
+
+model ForumInvitation {
+  id          String   @id @default(auto()) @map("_id") @db.ObjectId
+  forumId     String   @db.ObjectId
+  forum       Forum    @relation(fields: [forumId], references: [id], onDelete: Cascade)
+  email       String
+  role        String   // e.g., 'admin', 'moderator', 'member'
+  status      String   @default("pending") // pending, accepted, rejected
+  createdAt   DateTime @db.Date
+  updatedAt   DateTime @db.Date
+  expiresAt   DateTime @db.Date
+
+  @@unique([forumId, email])
+  @@index([forumId])
+  @@index([email])
+  @@index([status])
+}
+
+model ForumPostLike {
+  id          String   @id @default(auto()) @map("_id") @db.ObjectId
+  postId      String   @db.ObjectId
+  post        ForumPost @relation(fields: [postId], references: [id], onDelete: Cascade)
+  userId      String   @db.ObjectId
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt   DateTime @db.Date
+
+  @@unique([postId, userId])
+  @@index([postId])
+  @@index([userId])
+}
+
+model ForumPostShare {
+  id          String   @id @default(auto()) @map("_id") @db.ObjectId
+  postId      String   @db.ObjectId
+  post        ForumPost @relation(fields: [postId], references: [id], onDelete: Cascade)
+  userId      String   @db.ObjectId
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  platform    String   // e.g., 'twitter', 'facebook', 'linkedin'
+  createdAt   DateTime @db.Date
+
+  @@index([postId])
+  @@index([userId])
+  @@index([platform])
+}
+
+model ForumReplyLike {
+  id          String   @id @default(auto()) @map("_id") @db.ObjectId
+  replyId     String   @db.ObjectId
+  reply       ForumReply @relation(fields: [replyId], references: [id], onDelete: Cascade)
+  userId      String   @db.ObjectId
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt   DateTime @db.Date
+
+  @@unique([replyId, userId])
+  @@index([replyId])
+  @@index([userId])
+}
+
+///
+/// VOTE MODEL BUSINESS LOGIC
+///
+/// Sequential voting is allowed: users can vote multiple times on the same poll.
+/// Each vote is uniquely identified by its `id` and `createdAt` timestamp, allowing for vote history tracking.
+/// There is intentionally NO unique constraint on (userId, pollNumber).
+/// The compound index on (userId, pollNumber) is for query performance only.
+///
+model Vote {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  userId    String   @db.ObjectId
+  user      User     @relation(fields: [userId], references: [id])
+  pollNumber String
+  poll      Poll     @relation(fields: [pollNumber], references: [secureHash])
+  optionId  String   @db.ObjectId
+  latitude  Float
+  longitude Float
+  countryCode3 String? // 3-letter country code for filtering
+  option    Option   @relation(fields: [optionId], references: [id])
+  metadata  Json?    // For moderation flags, admin actions, etc.
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  voteLocation VoteLocation?
+
+  @@index([userId])
+  @@index([pollNumber])
+  @@index([optionId])
+  @@index([createdAt])
+  @@index([userId, pollNumber])
+  @@index([countryCode3])
+}
+
+model VoteLocation {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  voteId    String   @db.ObjectId @unique
+  vote      Vote     @relation(fields: [voteId], references: [id], onDelete: Cascade)
+  latitude  Float
+  longitude Float
+  country   String?
+  countryCode String?
+  city      String?
+  state     String?
+  region    String?
+  accuracy  Float?   // meters, if available
+  source    String?  // e.g., 'gps', 'ip', 'user'
+  timezone  String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([country])
+  @@index([city])
+  @@index([region])
+}
+
+model Bookmark {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  pollNumber String?
+  poll      Poll?    @relation(fields: [pollNumber], references: [secureHash])
+  userId    String   @db.ObjectId
+  user      User     @relation(fields: [userId], references: [id])
+  forumId   String?  @db.ObjectId
+  forum     Forum?   @relation(fields: [forumId], references: [id], onDelete: Cascade)
+  createdAt DateTime? @default(now())
+
+  // Unique constraint that handles both poll and forum bookmarks
+  @@unique([userId, pollNumber, forumId], name: "user_bookmark_unique")
+  @@index([userId])
+  @@index([pollNumber])
+  @@index([forumId])
+}
+
+model ApiCall {
+  id             String   @id @default(auto()) @map("_id") @db.ObjectId
+  cost           Float
+  createdAt      DateTime @db.Date
+  endpoint       String
+  method         String
+  responseTime   BigInt
+  status         BigInt
+  subscriptionId String
+  userId         String   @db.ObjectId
+  user           User     @relation(fields: [userId], references: [id])
+
+  @@index([userId])
+}
+
+model HeatMapUsage {
+  id                String   @id @default(auto()) @map("_id") @db.ObjectId
+  calls             BigInt
+  createdAt         DateTime @db.Date
+  subscriptionLevel String
+  userId            String   @db.ObjectId
+  user              User     @relation(fields: [userId], references: [id])
+
+  @@index([userId])
+  @@index([subscriptionLevel])
+  @@index([createdAt])
+}
+
+model NotificationPreferences {
+  id                  String   @id @default(auto()) @map("_id") @db.ObjectId
+  userId              String   @db.ObjectId @unique
+  user                User     @relation(fields: [userId], references: [id])
+  
+  // Poll-related notifications
+  pollReactions       Boolean?  @default(true)
+  pollComments        Boolean?  @default(true)
+  pollShares          Boolean?  @default(true)
+  pollUpdates         Boolean?  @default(true)
+  pollTrends          Boolean?  @default(true)
+  
+  // Ad-related notifications
+  adApprovals         Boolean?  @default(true)
+  adRejections        Boolean?  @default(true)
+  
+  // Subscription notifications
+  subscriptionUpdates Boolean?  @default(true)
+  
+  // Marketplace notifications
+  marketplaceNotifications Boolean? @default(true)
+  
+  // Push notifications
+  pushNotifications   Boolean?  @default(true)
+  
+  // Email notifications
+  emailNotifications  Boolean?  @default(true)
+  
+  // In-app notifications
+  inAppNotifications  Boolean?  @default(true)
+  
+  createdAt           DateTime? @default(now())
+  updatedAt           DateTime? @updatedAt
+}
+
+model UserRole {
+  id     String @id @default(auto()) @map("_id") @db.ObjectId
+  roleId String @db.ObjectId
+  userId String @db.ObjectId
+  user   User   @relation(fields: [userId], references: [id])
+
+  @@unique([userId, roleId])
+  @@index([userId])
+  @@index([roleId])
+}
+
+model UserPreferredCategory {
+  id         String @id @default(auto()) @map("_id") @db.ObjectId
+  categoryId String @db.ObjectId
+  userId     String @db.ObjectId
+  user       User   @relation(fields: [userId], references: [id])
+
+  @@unique([userId, categoryId])
+  @@index([userId])
+  @@index([categoryId])
+}
+
+model CommentLike {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  commentId String   @db.ObjectId
+  userId    String   @db.ObjectId
+  createdAt DateTime @default(now())
+  comment   Comment  @relation(fields: [commentId], references: [id], onDelete: Cascade)
+  user      User     @relation(fields: [userId], references: [id])
+
+  @@unique([commentId, userId])
+  @@index([commentId])
+  @@index([userId])
+}
+
+model Option {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  text      String
+  color     String   @default("#4A90E2") // Default color if none specified
+  pollNumber String
+  poll      Poll     @relation(fields: [pollNumber], references: [secureHash])
+  votes     Vote[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([pollNumber])
+}
+
+model PollNotification {
+  id         String   @id @default(auto()) @map("_id") @db.ObjectId
+  createdAt  DateTime @db.Date
+  updatedAt  DateTime @db.Date
+  userId     String   @db.ObjectId
+  pollNumber String
+  user       User     @relation("PollToPollNotification", fields: [userId], references: [id], onDelete: Cascade)
+  poll       Poll     @relation(fields: [pollNumber], references: [secureHash], onDelete: Cascade)
+
+  @@unique([userId, pollNumber])
+  @@index([userId])
+  @@index([pollNumber])
+  @@index([createdAt])
+}
+
+model PollQualityScore {
+  id          String   @id @default(auto()) @map("_id") @db.ObjectId
+  pollNumber  String   @unique
+  score       Float
+  metrics     QualityScoreMetrics
+  createdAt   DateTime @db.Date
+  updatedAt   DateTime @db.Date
+}
+
+model AdminAlert {
+  id          String   @id @default(auto()) @map("_id") @db.ObjectId
+  userId      String   @db.ObjectId
+  username    String
+  firstName   String?
+  lastName    String?
+  phoneNumber String?
+  profileImage String?
+  email       String?
+  latitude    Float
+  longitude   Float
+  address     String?
+  town        String?
+  country     String?
+  message     String
+  isTest      Boolean  @default(false)
+  isUrgent    Boolean  @default(true)
+  status      String   @default("NEW") // NEW, TEST_COMPLETED, PICKED_UP, IN_PROGRESS, RESOLVED
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  
+  // Location tracking fields
+  locationHistory String? // JSON array of location pings with timestamps
+  velocity        Float?  // Speed in km/h calculated from location history
+  direction       Float?  // Direction in degrees (0-360)
+  lastPingTime    DateTime? // Last location ping time
+  pingCount       Int     @default(1) // Number of location pings received
+
+  user User @relation(fields: [userId], references: [id])
+
+  @@map("admin_alerts")
+  @@index([userId])
+  @@index([status])
+  @@index([createdAt])
+  @@index([isUrgent])
+}
+
+model PoliceAdmin {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  firstName String
+  lastName  String
+  email     String   @unique
+  phoneNumber String?
+  badgeNumber String @unique
+  department String
+  jurisdiction String
+  isActive  Boolean  @default(true)
+  createdAt DateTime @db.Date
+  updatedAt DateTime @db.Date
+  createdBy String   @db.ObjectId // Country admin who created this police admin
+
+  @@index([department])
+  @@index([isActive])
+  @@index([createdBy])
+}
+
+// Marketplace Models
+
+enum ListingType {
+  bidding          // eBay-style: minimum offer + optional buy now
+  direct_purchase  // Fixed price only (no bidding)
+}
+
+enum ListingStatus {
+  active
+  sold
+  expired
+  cancelled
+  delisted
+}
+
+enum BidStatus {
+  active
+  won
+  lost
+  cancelled
+}
+
+enum TransactionStatus {
+  pending
+  completed
+  disputed
+  refunded
+}
+
+model PollListing {
+  id              String        @id @default(auto()) @map("_id") @db.ObjectId
+  pollId          String        // Now stores secureHash instead of ObjectId
+  sellerId        String        @db.ObjectId
+  seller          User          @relation("SellerListings", fields: [sellerId], references: [id], onDelete: Cascade)
+  listingType     ListingType
+  minimumOffer    Float?        // Starting bid amount (eBay-style)
+  buyNowPrice     Float?        // Buy now price (eBay-style)
+  fixedPrice      Float?        // Fixed price for direct purchase listings
+  startDate       DateTime      @db.Date
+  endDate         DateTime      @db.Date
+  biddingEndDate  DateTime?     @db.Date
+  delistDate      DateTime      @db.Date  // Auto-delist date (endDate + 72 hours)
+  status          ListingStatus @default(active)
+  description     String?
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+  pollSnapshot    Json?
+  
+  // Relationships
+  bids            PollBid[]
+  transactions    MarketplaceTransaction[]
+  transferRequests PollTransferRequest[]
+
+  @@index([pollId])
+  @@index([sellerId])
+  @@index([status])
+  @@index([biddingEndDate])
+  @@index([delistDate])
+  @@index([createdAt])
+  @@index([sellerId, status, createdAt]) // Compound index for My Listings queries
+  @@index([status, createdAt]) // Compound index for Browse queries
+  @@index([listingType, status]) // Compound index for listing type filtering
+}
+
+model PollBid {
+  id        String    @id @default(auto()) @map("_id") @db.ObjectId
+  listingId String    @db.ObjectId
+  listing   PollListing @relation(fields: [listingId], references: [id], onDelete: Cascade)
+  bidderId  String    @db.ObjectId
+  bidder    User      @relation("UserBids", fields: [bidderId], references: [id], onDelete: Cascade)
+  bidAmount Float
+  status    BidStatus @default(active)
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  @@unique([listingId, bidderId, status])
+  @@index([listingId])
+  @@index([bidderId])
+  @@index([status])
+  @@index([createdAt])
+  @@index([bidderId, createdAt]) // Compound index for My Bids queries
+}
+
+model MarketplaceTransaction {
+  id                String            @id @default(auto()) @map("_id") @db.ObjectId
+  listingId         String            @db.ObjectId
+  listing           PollListing       @relation(fields: [listingId], references: [id], onDelete: Cascade)
+  buyerId           String            @db.ObjectId
+  buyer             User              @relation("BuyerTransactions", fields: [buyerId], references: [id], onDelete: Cascade)
+  sellerId          String            @db.ObjectId
+  seller            User              @relation("SellerTransactions", fields: [sellerId], references: [id], onDelete: Cascade)
+  transactionAmount Float
+  platformFee       Float
+  sellerPayout      Float
+  status            TransactionStatus @default(pending)
+  paymentMethod     String?
+  paymentReference  String?
+  transactionDate   DateTime          @default(now())
+  payoutDate        DateTime?
+  disputeResolvedAt DateTime?
+  
+  // Dispute information
+  disputeReason     String?
+  disputeResolution String?
+  
+  // Admin override for split
+  adminOverride     Boolean           @default(false)
+  adminOverrideBy   String?           @db.ObjectId
+  adminOverrideAt   DateTime?
+  customPlatformFee Float?
+  customSellerPayout Float?
+
+  @@index([listingId])
+  @@index([buyerId])
+  @@index([sellerId])
+  @@index([status])
+  @@index([transactionDate])
+}
+
+model SellerPaymentDetail {
+  id             String   @id @default(auto()) @map("_id") @db.ObjectId
+  userId         String   @db.ObjectId
+  user           User     @relation("UserPaymentDetails", fields: [userId], references: [id], onDelete: Cascade)
+  paymentMethod  String
+  accountDetails Json
+  isVerified     Boolean  @default(false)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@unique([userId, paymentMethod])
+  @@index([userId])
+}
+
+model SellerPayout {
+  id              String   @id @default(auto()) @map("_id") @db.ObjectId
+  sellerId        String   @db.ObjectId
+  seller          User     @relation("SellerPayouts", fields: [sellerId], references: [id], onDelete: Cascade)
+  transactionId   String   @db.ObjectId
+  amount          Float
+  currency        String   @default("USD")
+  status          String   @default("pending") // pending, processing, completed, failed, cancelled
+  paymentMethod   String   @default("platform_wallet") // platform_wallet, bank_transfer, paypal, etc.
+  paymentDetails  Json?    // Payment method specific details
+  scheduledDate   DateTime
+  processedDate   DateTime?
+  failureReason   String?
+  adminNotes      String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@index([sellerId])
+  @@index([status])
+  @@index([scheduledDate])
+  @@index([createdAt])
+}
+
+model PollTransferRequest {
+  id          String   @id @default(auto()) @map("_id") @db.ObjectId
+  pollId      String   @db.ObjectId
+  poll        Poll     @relation(fields: [pollId], references: [id], onDelete: Cascade)
+  requesterId String   @db.ObjectId
+  requester   User     @relation("UserTransferRequests", fields: [requesterId], references: [id], onDelete: Cascade)
+  ownerId     String   @db.ObjectId
+  owner       User     @relation("UserTransferRequestsReceived", fields: [ownerId], references: [id], onDelete: Cascade)
+  status      String   @default("pending") // pending, accepted, rejected, expired
+  message     String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  listingId   String?      @db.ObjectId
+  listing     PollListing? @relation(fields: [listingId], references: [id])
+
+  @@unique([pollId, requesterId, status])
+  @@index([pollId])
+  @@index([requesterId])
+  @@index([ownerId])
+  @@index([status])
+  @@index([createdAt])
+}
+
+// Admin Action Log for tracking admin actions
+model AdminActionLog {
+  id          String   @id @default(auto()) @map("_id") @db.ObjectId
+  adminId     String   @db.ObjectId
+  action      String   // e.g., VOTE_ASSIGNMENT, VOTE_REMOVE, VOTE_FLAG, VOTE_RESTORE
+  targetType  String   // e.g., VOTE, POLL, USER, COMMENT
+  targetId    String   // ID of the target being acted upon
+  details     Json     // Additional details about the action
+  createdAt   DateTime @default(now())
+
+  @@index([adminId])
+  @@index([action])
+  @@index([targetType])
+  @@index([createdAt])
+}
+
+// User Activity Tracking for admin monitoring
+model UserActivity {
+  id          String   @id @default(auto()) @map("_id") @db.ObjectId
+  userId      String   @db.ObjectId
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  pollId      String?  @db.ObjectId
+  poll        Poll?    @relation(fields: [pollId], references: [id], onDelete: SetNull)
+  action      String   // e.g., 'vote', 'comment', 'poll_create', 'poll_view', 'login', 'logout'
+  latitude    Float?   // GPS coordinates when available
+  longitude   Float?   // GPS coordinates when available
+  country     String?  // Country name
+  city        String?  // City name
+  region      String?  // State/region name
+  ipAddress   String?  // IP address
+  userAgent   String?  // Browser/device info
+  platform    String?  // 'web' or 'mobile'
+  deviceId    String?  // Mobile device identifier
+  metadata    Json?    // Additional activity data
+  timestamp   DateTime @default(now())
+
+  @@index([userId])
+  @@index([pollId])
+  @@index([action])
+  @@index([timestamp])
+  @@index([userId, timestamp])
+  @@index([pollId, timestamp])
+} 
+
+model Location {
+  id         String   @id @default(auto()) @map("_id") @db.ObjectId
+  name       String
+  code       String
+  type       String
+  coordinates Json
+  population  Int?
+  isActive    Boolean  @default(true)
+  continent   String?
+  createdAt   DateTime @db.Date
+  updatedAt   DateTime @db.Date
+
+  @@index([code])
+  @@index([type])
+  @@index([isActive])
+}
+
+// Poll Reactions System
+model PollReaction {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  pollId    String   @db.ObjectId
+  poll      Poll     @relation(fields: [pollId], references: [id], onDelete: Cascade)
+  userId    String   @db.ObjectId
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  reaction  String   // 'LIKE' or 'DISLIKE'
+  createdAt DateTime @default(now())
+
+  @@unique([pollId, userId])
+  @@index([pollId])
+  @@index([userId])
+  @@index([reaction])
+}
+
+// Banner Advertisement System
+model BannerAd {
+  id          String   @id @default(auto()) @map("_id") @db.ObjectId
+  title       String
+  description String?
+  imageUrl    String   // Can be local path or S3 URL
+  s3Key       String?  // S3 object key for cloud storage
+  linkUrl     String?
+  adType      AdType   @default(platform)
+  status      AdStatus @default(active)
+  priority    Int      @default(1) // Higher number = higher priority
+  startDate   DateTime @default(now())
+  endDate     DateTime?
+  impressions Int      @default(0)
+  clicks      Int      @default(0)
+  ctr         Float    @default(0) // Click-through rate
+  
+  // Targeting options
+  geoRegions  String[] // Array of country codes
+  userLevels  String[] // Array of user levels (bronze, silver, gold, platinum)
+  isGlobal    Boolean  @default(true)
+  
+  // Payment and billing
+  userId      String?  @db.ObjectId // null for platform ads
+  user        User?    @relation("UserAds", fields: [userId], references: [id])
+  paymentStatus PaymentStatus @default(pending)
+  amount      Float?   // Amount paid for the ad
+  currency    String   @default("USD")
+  
+  // Admin management
+  createdBy   String?  @db.ObjectId // Admin who created/approved the ad
+  admin       User?    @relation("AdminCreatedAds", fields: [createdBy], references: [id])
+  approvedAt  DateTime?
+  rejectionReason String?
+  
+  // Payment relation
+  paymentIntent PaymentIntent?
+  
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([status])
+  @@index([adType])
+  @@index([priority])
+  @@index([startDate])
+  @@index([endDate])
+  @@index([userId])
+  @@index([paymentStatus])
+  @@index([createdAt])
+}
+
+enum AdType {
+  platform  // Platform's own ads (free)
+  paid      // User-paid ads
+}
+
+enum AdStatus {
+  draft
+  pending
+  active
+  paused
+  expired
+  rejected
+}
+
+enum PaymentStatus {
+  pending
+  paid
+  refunded
+  cancelled
+}
+
+model PaymentIntent {
+  id                   String   @id @default(auto()) @map("_id") @db.ObjectId
+  stripePaymentIntentId String   @unique
+  status               String   @default("pending") // pending, completed, failed
+  amount               Float
+  currency             String   @default("USD")
+  metadata             Json?
+  createdAt            DateTime @default(now())
+  updatedAt            DateTime @updatedAt
+
+  // Relations
+  bannerAdId           String?  @unique @db.ObjectId
+  bannerAd             BannerAd? @relation(fields: [bannerAdId], references: [id])
+
+  @@index([status])
+}
+
+model Testimonial {
+  id           String                @id @default(auto()) @map("_id") @db.ObjectId
+  username     String
+  text         String
+  originalText String?
+  language     String?
+  status       TestimonialStatus     @default(pending)
+  userId       String?               @db.ObjectId
+  user         User?                 @relation(fields: [userId], references: [id])
+  aiAnalysis   TestimonialAiAnalysis?
+  createdAt    DateTime              @default(now())
+  updatedAt    DateTime              @updatedAt
+
+  @@index([status])
+  @@index([userId])
+  @@index([createdAt])
+}
+
+enum TestimonialStatus {
+  pending
+  approved
+  rejected
+}
+
+model SystemSettings {
+  id          String    @id @default(auto()) @map("_id") @db.ObjectId
+  key         String    @unique
+  value       String
+  description String?
+  category    String?   @default("system")
+  isAdminOnly Boolean   @default(false)
+  isPublic    Boolean   @default(false)
+  createdAt   DateTime?
+  updatedAt   DateTime?
+  createdBy   String?   @db.ObjectId
+  updatedBy   String?   @db.ObjectId
+
+  @@map("systemSettings")
+}
+
+model FeatureFlag {
+  id                String   @id @default(auto()) @map("_id") @db.ObjectId
+  name              String   @unique
+  description       String?
+  isEnabled         Boolean  @default(false)
+  rolloutPercentage Int?     @default(100)
+  targetUsers       String[] @default([])
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+  createdBy         String?  @db.ObjectId
+  updatedBy         String?  @db.ObjectId
+
+  @@index([isEnabled])
+}
+
+model Notification {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  userId    String   @db.ObjectId
+  user      User     @relation("UserNotifications", fields: [userId], references: [id], onDelete: Cascade)
+  type      String   // e.g., 'marketplace', 'poll', 'system'
+  title     String
+  message   String
+  data      Json?    // Additional data like transactionId, listingId, etc.
+  actionUrl String?  // URL to navigate to when notification is clicked
+  isRead    Boolean  @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([userId])
+  @@index([isRead])
+  @@index([createdAt])
+  @@index([type])
+} 

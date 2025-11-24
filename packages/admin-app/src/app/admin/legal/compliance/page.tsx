@@ -1,0 +1,106 @@
+"use client";
+import { useAdminAuth } from '@/contexts/AdminAuthContext';
+import { useEffect, useState } from 'react';
+
+export default function ComplianceEditorPage() {
+  const { admin, loading: authLoading } = useAdminAuth();
+  
+  const allowed = admin?.role === 'OwnerAdmin' || admin?.role === 'SuperAdmin' || admin?.role === 'LegalAdmin';
+  const [lang, setLang] = useState('en');
+  const [content, setContent] = useState('');
+  const [loading, setLoading] = useState(true);
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [saved, setSaved] = useState(false);
+
+  useEffect(() => {
+    if (!allowed) return;
+    (async () => {
+      setLoading(true);
+      setError(null);
+      try {
+        const res = await fetch(`/api/admin/legal?page=compliance&lang=${lang}`);
+        if (!res.ok) throw new Error((await res.json()).error || 'Failed to load');
+        const data = await res.json();
+        setContent(data.content || '');
+      } catch (e: any) {
+        setError(e?.message || 'Failed to load');
+      } finally {
+        setLoading(false);
+      }
+    })();
+  }, [allowed, lang]);
+
+  async function save() {
+    setSaving(true);
+    setSaved(false);
+    setError(null);
+    try {
+      const res = await fetch('/api/$1', { credentials: 'include',
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ page: 'compliance', lang, content }),
+      });
+      if (!res.ok) throw new Error((await res.json()).error || 'Failed to save');
+      setSaved(true);
+      setTimeout(() => setSaved(false), 1500);
+    } catch (e: any) {
+      setError(e?.message || 'Failed to save');
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  if (authLoading || loading) {
+    return (
+      <div style={{ padding: '2rem', backgroundColor: '#1f2937', minHeight: '100vh', color: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+        <div style={{ color: '#9ca3af' }}>Loading...</div>
+      </div>
+    );
+  }
+
+  if (!admin) {
+    return (
+      <div style={{ padding: '2rem', backgroundColor: '#1f2937', minHeight: '100vh', color: 'white' }}>
+        <h1 style={{ fontSize: '2rem', fontWeight: 'bold', marginBottom: '1.5rem', color: 'white' }}>Access Denied</h1>
+        <p style={{ color: '#9ca3af' }}>Please log in to access this page.</p>
+      </div>
+    );
+  }
+
+  if (!allowed) {
+    return (
+      <div className="p-6">
+        <h1 className="text-2xl font-semibold">Forbidden</h1>
+        <p className="text-gray-600">LegalAdmin, SuperAdmin, or OwnerAdmin required.</p>
+      </div>
+    );
+  }
+
+  return (
+    <div className="p-6 space-y-4 max-w-4xl">
+      <div className="flex items-center justify-between">
+        <h1 className="text-2xl font-semibold">Compliance</h1>
+        <select className="border rounded p-2" value={lang} onChange={e => setLang(e.target.value)}>
+          {['en','es','fr','de','it','pt','ru','ja','zh','hi','sw','yo','ha','ig'].map(l => (
+            <option key={l} value={l}>{l}</option>
+          ))}
+        </select>
+      </div>
+      {loading ? (
+        <div>Loading...</div>
+      ) : (
+        <>
+          <textarea className="border rounded p-2 w-full" rows={20} value={content} onChange={e => setContent(e.target.value)} />
+          <button disabled={saving} onClick={save} className="bg-black text-white px-4 py-2 rounded disabled:opacity-50">
+            {saving ? 'Saving...' : 'Save'}
+          </button>
+          {saved && <p className="text-sm text-green-600">Saved.</p>}
+          {error && <p className="text-sm text-red-600">{error}</p>}
+        </>
+      )}
+    </div>
+  );
+}
+
+

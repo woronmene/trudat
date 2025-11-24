@@ -1,0 +1,19 @@
+
+> @trudat/web-app@1.0.0 dev
+> next dev
+
+ ⚠ Port 3000 is in use, using available port 3003 instead.
+   ▲ Next.js 15.3.3
+   - Local:        http://localhost:3003
+   - Network:      http://192.168.5.109:3003
+   - Environments: .env.local, .env
+
+ ✓ Starting...
+ ○ Compiling /instrumentation ...
+ ✓ Compiled /instrumentation in 4.4s (20 modules)
+ ✓ Ready in 10.8s
+ ○ Compiling /api/marketplace/bids ...
+ ✓ Compiled /api/marketplace/bids in 5.7s (633 modules)
+ POST /api/marketplace/bids 401 in 6824ms
+ ✓ Compiled in 2s (8 modules)
+[?25h

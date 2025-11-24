@@ -1,0 +1,25 @@
+{
+  "compilerOptions": {
+    "target": "es2020",
+    "module": "commonjs",
+    "lib": ["es2020"],
+    "rootDir": "../",
+    "outDir": "../compiled",
+    "esModuleInterop": true,
+    "resolveJsonModule": true,
+    "allowJs": true,
+    "strict": true,
+    "skipLibCheck": true,
+    "types": ["node"],
+    "noEmitOnError": false
+  },
+  "include": [
+    "../lib/**/*.ts",
+    "../scripts/**/*.ts"
+  ],
+  "exclude": [
+    "../../web-app",
+    "../../mobile-app",
+    "../../admin-app"
+  ]
+} 

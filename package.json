@@ -1,0 +1,30 @@
+{
+  "name": "trudat",
+  "private": true,
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "next dev",
+    "dev:web": "cd packages/web-app && npm run dev",
+    "dev:admin": "cd packages/admin-app && npm run dev",
+    "dev:mobile": "cd packages/mobile-app && npm run dev",
+    "build:web": "cd packages/web-app && npm run build",
+    "build:admin": "cd packages/admin-app && npm run build",
+    "build:mobile": "cd packages/mobile-app && npm run build"
+  },
+  "devDependencies": {
+    "@types/jsonwebtoken": "^9.0.10",
+    "@types/node": "^22.15.17",
+    "puppeteer": "^24.25.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.8.3"
+  },
+  "dependencies": {
+    "@aws-sdk/s3-request-presigner": "^3.823.0",
+    "@faker-js/faker": "^9.7.0",
+    "@radix-ui/react-icons": "^1.3.2",
+    "@radix-ui/react-tooltip": "^1.2.6",
+    "mongodb": "^6.17.0"
+  }
+}

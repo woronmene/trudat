@@ -1,0 +1,84 @@
+{
+  "expo": {
+    "name": "TruDat",
+    "slug": "trudat-mobile",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/td-qr.png",
+    "userInterfaceStyle": "automatic",
+    "splash": {
+      "image": "./assets/td-qr.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#1A1A1A"
+    },
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.trudat.app",
+      "buildNumber": "1",
+      "infoPlist": {
+        "NSCameraUsageDescription": "TruDat needs camera access to scan QR codes and take photos for polls.",
+        "NSLocationWhenInUseUsageDescription": "TruDat needs location access to enable GPS-based voting and location tracking for polls.",
+        "NSLocationAlwaysAndWhenInUseUsageDescription": "TruDat needs location access to enable GPS-based voting and emergency location sharing.",
+        "NSMicrophoneUsageDescription": "TruDat needs microphone access for voice notes in polls.",
+        "NSPhotoLibraryUsageDescription": "TruDat needs photo library access to upload images for polls.",
+        "NSMotionUsageDescription": "TruDat needs motion access for shake detection in emergency features.",
+        "UIBackgroundModes": [
+          "location",
+          "background-processing",
+          "remote-notification"
+        ],
+        "CFBundleURLTypes": [
+          {
+            "CFBundleURLName": "com.trudat.app",
+            "CFBundleURLSchemes": ["trudat"]
+          }
+        ]
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/td-qr.png",
+        "backgroundColor": "#1A1A1A"
+      },
+      "package": "com.trudat.app",
+      "versionCode": 1,
+      "permissions": [
+        "android.permission.CAMERA",
+        "android.permission.ACCESS_FINE_LOCATION",
+        "android.permission.ACCESS_COARSE_LOCATION",
+        "android.permission.RECORD_AUDIO",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE",
+        "android.permission.VIBRATE",
+        "android.permission.WAKE_LOCK",
+        "android.permission.FOREGROUND_SERVICE",
+        "android.permission.ACCESS_BACKGROUND_LOCATION"
+      ]
+    },
+    "web": {
+      "favicon": "./assets/td-qr.png"
+    },
+    "plugins": [
+      "expo-camera",
+      "expo-location",
+      "expo-notifications",
+      "expo-media-library",
+      "expo-barcode-scanner"
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "your-project-id-here"
+      }
+    },
+    "owner": "trudat",
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/your-project-id-here"
+    }
+  }
+}
